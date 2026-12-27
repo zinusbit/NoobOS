@@ -5,7 +5,7 @@ void kernel_main() {
 
 
     clear_screen();
-    print_msg("kellllllloyssssss\n");
-    print_msg("kellllllloy\n");
+    print_msg("kernel_main was called!\n");
+    print_msg("this is  fun!\n");
 
 }
