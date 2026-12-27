@@ -1,0 +1,55 @@
+#include "../include/print.h"
+
+char *vgaBuff = (char *)0xb8000; // VGA text buffer is located at physical address 0xb8000
+int vgaBuffPos = 0;              // Position of VGA buffer
+
+void clear_screen(void)
+{
+    /*
+        We are multiplying the screen width by 2 because we are using an 8 bit pointer instead of a 16 bit.
+        So we need to increment twice on horizontal axis to reach the next VGA character.
+    */
+
+    int screen_size = (VGA_WIDTH * 2) * VGA_HEIGHT;
+
+    for (int i = 0; i < screen_size; i++)
+    {
+        vgaBuff[i] = 0;
+    }
+}
+
+void handle_next_line(void)
+{
+    int row = vgaBuffPos / 160;
+    row++;                      // next row
+    if (row >= VGA_HEIGHT) {
+        // at bottom: either stop or scroll; here we just clamp
+        row = VGA_HEIGHT - 1;
+    }
+    vgaBuffPos = row * 160;
+    // clear the new row
+    for (int i = 0; i < VGA_WIDTH * 2; i++) {
+        vgaBuff[vgaBuffPos + i] = 0;
+    }
+}
+void print_msg(char *msg)
+{
+    while (*msg != '\0') {
+        if (*msg == '\n') {
+            handle_next_line();
+            msg++;
+            continue;
+        }
+        if (vgaBuffPos >= VGA_WIDTH * VGA_HEIGHT * 2) {
+            msg++;
+            continue;
+        }
+        vgaBuff[vgaBuffPos] = *msg;
+        vgaBuff[vgaBuffPos + 1] = 15;
+        vgaBuffPos += 2;
+        msg++;
+
+    }
+
+    
+}
