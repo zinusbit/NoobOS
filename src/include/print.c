@@ -21,7 +21,7 @@ void clear_screen(void)
 void handle_next_line(void)
 {
     int row = vgaBuffPos / 160;
-    row++;                      // next row
+    row++;  // next row
     if (row >= VGA_HEIGHT) {
         // at bottom: either stop or scroll; here we just clamp
         row = VGA_HEIGHT - 1;
@@ -32,8 +32,13 @@ void handle_next_line(void)
         vgaBuff[vgaBuffPos + i] = 0;
     }
 }
-void print_msg(char *msg)
+
+void print_msg(char *msg, int color_value)
 {
+    if (color_value == 0) {
+        color_value = 15;
+    } 
+
     while (*msg != '\0') {
         if (*msg == '\n') {
             handle_next_line();
@@ -45,7 +50,7 @@ void print_msg(char *msg)
             continue;
         }
         vgaBuff[vgaBuffPos] = *msg;
-        vgaBuff[vgaBuffPos + 1] = 15;
+        vgaBuff[vgaBuffPos + 1] = color_value;
         vgaBuffPos += 2;
         msg++;
 
