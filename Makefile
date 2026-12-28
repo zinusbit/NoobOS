@@ -10,9 +10,10 @@ build:
 	gcc -m32 -ffreestanding -fno-pie -fno-stack-protector -c $(INCLUDE)print.c -o $(BUILD)print.o
 	gcc -m32 -ffreestanding -fno-pie -fno-stack-protector -c $(INCLUDE)keyboard.c -o $(BUILD)keyboard.o
 	gcc -m32 -ffreestanding -fno-pie -fno-stack-protector -c $(INCLUDE)util.c -o $(BUILD)util.o
+	gcc -m32 -ffreestanding -fno-pie -fno-stack-protector -c $(INCLUDE)time.c -o $(BUILD)time.o
 
 link:
-	ld -m elf_i386 -T link.ld -o $(BUILD)kernel.elf $(BUILD)boot.o $(BUILD)kernel.o $(BUILD)print.o $(BUILD)util.o $(BUILD)keyboard.o
+	ld -m elf_i386 -T link.ld -o $(BUILD)kernel.elf $(BUILD)boot.o $(BUILD)kernel.o $(BUILD)print.o $(BUILD)util.o $(BUILD)keyboard.o $(BUILD)time.o
 	grub-file --is-x86-multiboot $(BUILD)kernel.elf
 
 makeiso:

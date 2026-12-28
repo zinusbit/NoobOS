@@ -1,6 +1,7 @@
-#include "util.h"
-#include <stdint.h>
 #include <stdbool.h>
+#include "util.h"
+#include "keyboard.h"
+#include <stdint.h>
 
 static const char scancode_table[128] = {
     [0x02] = '1',

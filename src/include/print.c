@@ -1,8 +1,6 @@
 #include "../include/print.h"
 #include <stdint.h>
 
-volatile uint16_t *vga_buffer = (uint16_t *)0xB8000;
-
 char *vgaBuff = (char *)0xb8000; // VGA text buffer is located at physical address 0xb8000
 int vgaBuffPos = 0;              // Position of VGA buffer
 
@@ -68,7 +66,7 @@ void put_char(char c)
     vgaBuffPos += 2;
 }
 
-void print_msg(char *msg, int color_value)
+void printf(char *msg, int color_value)
 {
     if (color_value == 0) {
         color_value = 15;

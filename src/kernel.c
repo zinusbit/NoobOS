@@ -1,12 +1,14 @@
 #include <stdbool.h>
+#include <stdint.h>
 #include "./include/print.h"
 #include "./include/util.h"
 #include "./include/keyboard.h"
+#include "./include/time.h"
 
 void kernel_main() {
     clear_screen();
-    print_msg("kernel_main was called!\n", 0); // if color value is 0 then the color will be white
-    print_msg("this is  fun!\n", 15);
+    printf("kernel_main was called!\n", 0); // if color value is 0 then the color will be white
+    printf("this is  fun!\n", 15);
     
     while (1) {
         uint8_t status = ps2_read_status();
@@ -24,7 +26,6 @@ void kernel_main() {
             if (c != 0) {
                 put_char(c);
             }
-
         }
         
     }

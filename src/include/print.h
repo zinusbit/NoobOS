@@ -3,5 +3,5 @@
 
 void clear_screen(void);
 void handle_next_line();
-void print_msg(char *msg, int color);
+void printf(char *msg, int color);
 void put_char(char c);
