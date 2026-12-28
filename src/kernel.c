@@ -2,7 +2,7 @@
 
 void kernel_main() {
     // Simple usage of print_msg() to print a string to the screen
-    
+
     clear_screen();
     print_msg("kernel_main was called!\n", 0); // if color value is 0 then the color will be white
     print_msg("this is  fun!\n", 15);

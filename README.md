@@ -22,12 +22,18 @@ See **dependencies** for more info on required libraries and software installed
 
 <img src="screenshot/image.png" alt="NoobOS++" />
 
+<img src="screenshot/grubmenu.png" alt="NoobOS++" />
+
 ## Dependencies
 
 - QEMU
 - gcc
 - NASM
 - Make
+- Grub
+- Xorisso
+- Mtools
+- Binutils
 - Linux Host Machine (Optional, but recommended)
 
 ## Pre-requisites
