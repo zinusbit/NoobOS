@@ -1,7 +1,11 @@
 #include "../include/print.h"
+#include <stdint.h>
 
 char *vgaBuff = (char *)0xb8000; // VGA text buffer is located at physical address 0xb8000
 int vgaBuffPos = 0;              // Position of VGA buffer
+
+static uint16_t cursor_x = 0; // cursor x position
+static uint16_t cursor_y = 0; // cursor y position
 
 void clear_screen(void)
 {
@@ -31,6 +35,18 @@ void handle_next_line(void)
     for (int i = 0; i < VGA_WIDTH * 2; i++) {
         vgaBuff[vgaBuffPos + i] = 0;
     }
+}
+
+void put_char(char c) {
+        if (c == '\n') {
+            handle_next_line();
+            cursor_x = 0;
+            cursor_y++;
+            return;
+        }
+        vgaBuff[vgaBuffPos] = c;
+        vgaBuff[vgaBuffPos + 1] = 15;
+        vgaBuffPos += 2;
 }
 
 void print_msg(char *msg, int color_value)
