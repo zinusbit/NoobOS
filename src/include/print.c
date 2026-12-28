@@ -1,6 +1,8 @@
 #include "../include/print.h"
 #include <stdint.h>
 
+volatile uint16_t *vga_buffer = (uint16_t *)0xB8000;
+
 char *vgaBuff = (char *)0xb8000; // VGA text buffer is located at physical address 0xb8000
 int vgaBuffPos = 0;              // Position of VGA buffer
 
@@ -37,16 +39,33 @@ void handle_next_line(void)
     }
 }
 
-void put_char(char c) {
-        if (c == '\n') {
-            handle_next_line();
-            cursor_x = 0;
-            cursor_y++;
+void put_char(char c)
+{
+    if (c == '\n') {
+        handle_next_line();
+        return;
+    }
+
+    if (c == '\b') {
+        // prevent going before the beginning of the screen
+        if (vgaBuffPos < 2)
             return;
-        }
-        vgaBuff[vgaBuffPos] = c;
+
+        // move backward by one VGA cell (2 bytes)
+        vgaBuffPos -= 2;
+
+        vgaBuff[vgaBuffPos] = ' ';
         vgaBuff[vgaBuffPos + 1] = 15;
-        vgaBuffPos += 2;
+
+        return;
+    }
+
+    if (vgaBuffPos >= VGA_WIDTH * VGA_HEIGHT * 2)
+        return;
+
+    vgaBuff[vgaBuffPos] = c;
+    vgaBuff[vgaBuffPos + 1] = 15;
+    vgaBuffPos += 2;
 }
 
 void print_msg(char *msg, int color_value)
